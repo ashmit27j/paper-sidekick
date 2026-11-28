@@ -1,0 +1,13 @@
+{
+  "name": "paper-sidekick",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension for researchers: retraction alerts, legal free full text and citing papers on any article page.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "icons": "python3 scripts/make_icons.py icons",
+    "zip": "npm test && npm run check && node scripts/pack.mjs"
+  }
+}

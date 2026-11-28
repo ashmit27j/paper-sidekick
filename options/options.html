@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Paper Sidekick – Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    p.lead { color: #737373; margin-top: 0; }
+    label { display: block; font-weight: 600; margin-top: 18px; }
+    input { width: 100%; padding: 8px 10px; margin-top: 6px; border: 1px solid #d4d4d4; background: transparent; color: inherit; border-radius: 8px; font: inherit; }
+    .help { font-size: 13px; color: #737373; margin-top: 4px; }
+    button { margin-top: 20px; padding: 8px 16px; border-radius: 8px; border: 0; background: #171717; color: #fff; font: inherit; cursor: pointer; }
+    #status { margin-left: 10px; color: #2f7a4f; }
+    a { color: inherit; }
+    input:focus { outline: 2px solid rgba(115,115,115,.35); outline-offset: 1px; }
+    @media (prefers-color-scheme: dark) { input { border-color: #333; } button { background: #ececec; color: #0b0b0b; } }
+    .privacy { margin-top: 32px; padding: 12px 14px; border-radius: 10px; background: rgba(115,115,115,.1); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Paper Sidekick</h1>
+  <p class="lead">Both settings are optional, but they make lookups faster and more reliable.</p>
+
+  <form id="form">
+    <label for="email">Your email</label>
+    <input id="email" type="email" placeholder="you@university.edu" autocomplete="email">
+    <div class="help">Sent to Crossref and OpenAlex so they can contact you if something goes wrong, which also gets you their faster “polite” service.</div>
+
+    <label for="key">OpenAlex API key</label>
+    <input id="key" type="password" placeholder="Paste your key" autocomplete="off">
+    <div class="help">Free. Create an account at <a href="https://openalex.org/settings/api" target="_blank" rel="noopener">openalex.org/settings/api</a> and copy the key. Without one, citation lists may stop working after a handful of papers a day.</div>
+
+    <button type="submit">Save</button><span id="status" role="status"></span>
+  </form>
+
+  <div class="privacy">
+    <strong>What leaves your browser:</strong> only the DOI of the paper you’re viewing (plus your email or key, if set), sent to Crossref and OpenAlex. Nothing about other pages you visit is collected or stored outside your browser.
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
